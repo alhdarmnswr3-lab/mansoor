@@ -1,0 +1,606 @@
+/**
+ * Mansour Al-Haddar IT - Corporate Light Theme
+ * Inspired by Professional Banking & Enterprise Design
+ */
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
+
+:root {
+    /* Corporate Light Palette */
+    --primary-color: #ffffff;
+    /* White Background */
+    --secondary-color: #f0f9ff;
+    /* Light Sky Background */
+
+    --accent-color: #0284c7;
+    /* Ocean Blue (Corporate/Professional) */
+    --accent-hover: #0369a1;
+
+    --text-main: #1e293b;
+    /* Slate 800 - Very Dark Grey for Reading */
+    --text-muted: #64748b;
+    /* Slate 500 - Secondary Text */
+
+    --border-color: #e2e8f0;
+    /* Slate 200 */
+
+    /* Light Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+    /* Gradients */
+    --bg-gradient: linear-gradient(135deg, #f8f9fa 0%, #e2e8f0 100%);
+    --card-gradient: linear-gradient(to bottom right, #ffffff, #f8f9fa);
+}
+
+body {
+    font-family: 'Cairo', 'Segoe UI', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    direction: rtl;
+    text-align: right;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- Typography --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #0f172a;
+    /* Slate 900 */
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* --- Layout & Sections --- */
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: #1e293b;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 15px;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+.section-title p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 10px auto 0;
+}
+
+/* --- Glassmorphism / Cards (Light Mode) --- */
+.glass,
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Navigation --- */
+.navbar {
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.navbar.glass-nav {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.nav-link {
+    color: #334155 !important;
+    font-weight: 600;
+    margin: 0 10px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-color) !important;
+}
+
+.navbar-brand {
+    color: #0f172a !important;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #ffffff;
+    padding: 10px 30px;
+    font-weight: 600;
+    border-radius: 8px;
+    /* Clean radius, not fully pill for corporate look */
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+/* ... */
+
+.service-icon-box {
+    background: rgba(2, 132, 199, 0.1);
+    color: var(--accent-color);
+    width: 70px;
+    height: 70px;
+    /* ... */
+}
+
+/* ... */
+
+.form-control:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+/* Footer (Dark Corporate) */
+footer {
+    background-color: #0f172a;
+    /* Keep footer dark for contrast */
+    color: #94a3b8;
+    padding-top: 80px;
+    margin-top: 0;
+}
+
+footer h5 {
+    color: #ffffff;
+}
+
+footer a {
+    color: #cbd5e1;
+}
+
+footer a:hover {
+    color: var(--accent-color);
+}
+
+.border-top {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* --- Utility --- */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Remove 3D Canvas clicking */
+#canvas-container {
+    opacity: 0.05;
+    /* Fade out the 3D background significantly for light mode */
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e2e8f0 50%, #f0f9ff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(2, 132, 199, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.text-gradient-animate {
+    background: linear-gradient(90deg, #0284c7, #0369a1, #0284c7);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+
+    0%,
+    100% {
+        background-position: 0% center;
+    }
+
+    50% {
+        background-position: 100% center;
+    }
+}
+
+.typewriter-text {
+    font-family: 'Courier New', monospace;
+    color: #0284c7;
+}
+
+.cursor-blink {
+    animation: blink 1s step-end infinite;
+    color: #0284c7;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* --- Hover Effects --- */
+.hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.hover-accent:hover {
+    color: var(--accent-color) !important;
+}
+
+/* --- Service Icons --- */
+.service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.1), rgba(3, 105, 161, 0.1));
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.service-icon i {
+    color: var(--accent-color);
+    font-size: 2.5rem;
+}
+
+.glass-card:hover .service-icon {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.2), rgba(3, 105, 161, 0.2));
+    transform: rotateY(180deg);
+}
+
+/* --- Project Cards --- */
+.project-card {
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.project-img {
+    transition: transform 0.5s ease;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.1);
+}
+
+/* --- Marquee Animation --- */
+.marquee-container {
+    overflow: hidden;
+    padding: 30px 0;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.marquee-content {
+    display: flex;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+}
+
+.tech-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #1e293b;
+}
+
+.tech-item i {
+    font-size: 1.5rem;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- CTA Section --- */
+.cta-section {
+    position: relative;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e2e8f0 100%);
+}
+
+.cta-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(2, 132, 199, 0.2);
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+/* --- Social Icons --- */
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    margin-right: 10px;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+/* --- Preloader Animations --- */
+.loader-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    border: 3px solid rgba(2, 132, 199, 0.1);
+    border-top-color: #0284c7;
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.fade-content {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Z-Index Utilities --- */
+.z-index-2 {
+    z-index: 2;
+    position: relative;
+}
+
+/* --- Background Gradients --- */
+.bg-gradient-dark {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.05) 0%, rgba(30, 41, 59, 0.05) 100%);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 80vh;
+        padding: 40px 20px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem !important;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .section-title h2 {
+        font-size: 1.8rem;
+    }
+
+    .display-4 {
+        font-size: 2rem !important;
+    }
+
+    .tech-item {
+        font-size: 0.9rem;
+        padding: 8px 20px;
+    }
+}
+
+/* --- Chat Widget Styles --- */
+.chat-widget-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.chat-widget-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.6);
+}
+
+.chat-window {
+    position: fixed;
+    bottom: 100px;
+    left: 30px;
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: none;
+    overflow: hidden;
+}
+
+.chat-window.active {
+    display: flex;
+}
+
+.chat-header {
+    background: var(--accent-color);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+.chat-message {
+    margin-bottom: 15px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.chat-message.bot {
+    background: white;
+    color: #1e293b;
+    margin-right: auto;
+    border: 1px solid #e2e8f0;
+}
+
+.chat-message.user {
+    background: var(--accent-color);
+    color: white;
+    margin-left: auto;
+}
+
+.chat-input-area {
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input {
+    flex: 1;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 10px 15px;
+    outline: none;
+    font-size: 14px;
+}
+
+.chat-input:focus {
+    border-color: var(--accent-color);
+}
